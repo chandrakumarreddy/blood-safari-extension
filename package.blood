@@ -1,6 +1,6 @@
 Package {
-  name: "blood-safari-extension"
-  version: "0.1.0"
+  name: "blood_safari_extension"
+  version: "0.1.1"
   entry: "safari_capi.c_api"
   deps: [
     Dep { name: "verify", source: .Blood },

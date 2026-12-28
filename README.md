@@ -6,7 +6,7 @@ verification model, and XcodeGen/Info.plist templates.
 
 ## Install
 
-    blood pkg add github:chandrakumarreddy/blood-safari-extension@v0.1.0
+    blood pkg add github:chandrakumarreddy/blood-safari-extension@v0.1.1 --name blood_safari_extension
     blood pkg lock
 
 ## Layout
@@ -39,7 +39,7 @@ verification model, and XcodeGen/Info.plist templates.
 
 ## Status
 
-v0.1.0 is a scaffold: ABI, types, and templates are stable; compiler and
+v0.1.1 is a scaffold: ABI, types, and templates are stable; compiler and
 matcher bodies are placeholders for the next version.
 
 ## License
