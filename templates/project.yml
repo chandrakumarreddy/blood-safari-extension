@@ -1,10 +1,14 @@
 name: BloodSafari
 options:
-  bundleIdPrefix: com.example.bloodsafari
   deploymentTarget:
     iOS: "17.4"
     macOS: "15.0"
-    visionOS: "1.1"
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
 packages:
   SafariCore:
     path: ../swift/SafariCore
@@ -13,29 +17,45 @@ targets:
     type: application
     platform: [iOS, macOS]
     sources: [HostApp]
+    settings:
+      base:
+        PRODUCT_NAME: BloodSafari
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.bloodsafari
+        CODE_SIGN_ENTITLEMENTS: HostApp/entitlements.plist
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Blood Safari
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
     dependencies:
-      - target: ContentBlockerExtension
-      - target: WebExtension
+      - target: ContentBlockerExtension_${platform}
+      - target: WebExtension_${platform}
+    scheme: {}
   ContentBlockerExtension:
     type: app-extension
     platform: [iOS, macOS]
     sources: [ContentBlockerExtension]
-    entitlements:
-      path: ContentBlockerExtension/entitlements.plist
-    info:
-      path: ContentBlockerExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: ContentBlockerExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.bloodsafari.content-blocker
+        CODE_SIGN_ENTITLEMENTS: ContentBlockerExtension/entitlements.plist
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_FILE: ContentBlockerExtension/Info.plist
     dependencies:
       - package: SafariCore
-        product: SafariCore
+      - sdk: SafariServices.framework
   WebExtension:
     type: app-extension
     platform: [iOS, macOS]
     sources: [WebExtension]
-    resources: [WebExtension/Resources]
-    entitlements:
-      path: WebExtension/entitlements.plist
-    info:
-      path: WebExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: WebExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.bloodsafari.web-extension
+        CODE_SIGN_ENTITLEMENTS: WebExtension/entitlements.plist
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_FILE: WebExtension/Info.plist
     dependencies:
       - package: SafariCore
-        product: SafariCore
+      - sdk: SafariServices.framework

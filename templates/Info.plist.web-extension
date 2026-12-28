@@ -18,12 +18,6 @@
     <string>com.apple.Safari.web-extension</string>
     <key>NSExtensionPrincipalClass</key>
     <string>$(PRODUCT_MODULE_NAME).SafariWebExtensionHandler</string>
-    <key>SFSafariWebsiteAccess</key>
-    <dict>
-      <key>Level</key><string>All</string>
-    </dict>
-    <key>SFSafariWebExtensionManifestPath</key>
-    <string>Resources/manifest.json</string>
   </dict>
 </dict>
 </plist>
