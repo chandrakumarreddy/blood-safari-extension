@@ -1,0 +1,99 @@
+namespace safari_core.verify_model
+
+@derive(Copy, Eq, Ord, Hash)
+pub struct State {
+  url_index: u32 = 0,
+  resource_type: u32 = 0,
+  matched: u32 = 0,
+  action_block: bool = false,
+  action_ignore: bool = false,
+}
+
+@derive(Copy, Eq, Ord, Hash)
+pub enum Action {
+  LoadRule { id: u32 },
+  Eval { url_index: u32, resource_type: u32 },
+  ApplyBlock,
+  ApplyIgnore,
+}
+
+@derive(Copy)
+pub struct Model {
+  rule_count: u32 = 8,
+  url_count: u32 = 3,
+}
+
+impl verify.Named<Action> for Model {
+  fn action_name(_m: Self, a: Action) -> str {
+    match a {
+      .LoadRule { id } => "load",
+      .Eval { .. } => "eval",
+      .ApplyBlock => "block",
+      .ApplyIgnore => "ignore",
+    }
+  }
+}
+
+impl verify.Model<State, Action> for Model {
+  fn init(_m: Self, mut out: Vec<State>) {
+    out.push(State {
+      url_index: 0,
+      resource_type: 0,
+      matched: 0,
+      action_block: false,
+      action_ignore: false,
+    })
+  }
+
+  fn actions(m: Self, s: State, mut out: Vec<Action>) {
+    if s.matched < m.rule_count {
+      out.push(Action.LoadRule { id: s.matched })
+    }
+    if s.url_index < m.url_count {
+      out.push(Action.Eval {
+        url_index: s.url_index,
+        resource_type: s.resource_type,
+      })
+    }
+    if !s.action_ignore {
+      out.push(Action.ApplyBlock)
+    }
+    if !s.action_block {
+      out.push(Action.ApplyIgnore)
+    }
+  }
+
+  fn step(m: Self, s: State, a: Action) -> Option<State> {
+    match a {
+      .LoadRule { id } => {
+        if id >= m.rule_count {
+          return .None
+        }
+        return .Some(State { matched: s.matched + 1, ..s })
+      },
+      .Eval { url_index, resource_type } => {
+        if url_index >= m.url_count {
+          return .None
+        }
+        return .Some(State {
+          url_index: s.url_index + 1,
+          resource_type,
+          ..s
+        })
+      },
+      .ApplyBlock => .Some(State { action_block: true, ..s }),
+      .ApplyIgnore => .Some(State { action_ignore: true, ..s }),
+    }
+  }
+
+  fn check(_m: Self, s: State, mut broken: Vec<verify.FailureId>) {
+    if s.action_block && s.action_ignore {
+      broken.push(
+        verify.FailureId.invariant(
+          "no_contradiction",
+          verify.FailureKind.Custom("both block and ignore"),
+        ),
+      )
+    }
+  }
+}

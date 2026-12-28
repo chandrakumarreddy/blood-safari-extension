@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Safari Scripts",
+  "version": "0.1.0",
+  "description": "Advanced filtering for Safari via native messaging and WebAssembly.",
+  "permissions": ["nativeMessaging", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["SafariScripts.wasm"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

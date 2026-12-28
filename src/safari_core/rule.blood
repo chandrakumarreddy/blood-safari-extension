@@ -1,0 +1,54 @@
+namespace safari_core.rule
+
+pub const RESOURCE_DOCUMENT: u32 = 1
+pub const RESOURCE_IMAGE: u32 = 2
+pub const RESOURCE_STYLE_SHEET: u32 = 4
+pub const RESOURCE_SCRIPT: u32 = 8
+pub const RESOURCE_FONT: u32 = 16
+pub const RESOURCE_RAW: u32 = 32
+pub const RESOURCE_SVG: u32 = 64
+pub const RESOURCE_MEDIA: u32 = 128
+pub const RESOURCE_POPUP: u32 = 256
+
+pub const ACTION_BLOCK: u32 = 0
+pub const ACTION_IGNORE: u32 = 1
+pub const ACTION_CSS_DISPLAY_NONE: u32 = 2
+pub const ACTION_SCRIPT: u32 = 3
+
+pub struct Trigger {
+  url_filter: str = "",
+  url_filter_is_case_sensitive: bool = false,
+  resource_types: u32 = 0,
+  load_type: str = "",
+  if_domain: Vec<str> = [],
+  unless_domain: Vec<str> = [],
+  if_frame_url: Vec<str> = [],
+  unless_frame_url: Vec<str> = [],
+  request_method: Vec<str> = [],
+}
+
+pub struct Action {
+  kind: u32 = ACTION_BLOCK,
+  selector: str = "",
+  script: str = "",
+}
+
+pub struct Rule {
+  id: u32 = 0,
+  trigger: Trigger,
+  action: Action,
+}
+
+pub struct Decision {
+  action: u32 = ACTION_IGNORE,
+  rule_id: u32 = 0,
+  resource_mask: u32 = 0,
+  reserved: u32 = 0,
+}
+
+pub struct CompileResult {
+  code: i32 = 0,
+  rule_count: u32 = 0,
+  dropped_count: u32 = 0,
+  reserved: u32 = 0,
+}

@@ -1,0 +1,31 @@
+namespace safari_capi.c_api
+
+@export("safari_compile_rules")
+pub fn safari_compile_rules(input: [u8], mut out: [u8]) -> i32 {
+  let res = safari_core.compiler.compile_rules(input, mut out)
+  return res.code
+}
+
+@export("safari_match_request")
+pub fn safari_match_request(
+  url: [u8],
+  resource_type: u32,
+  frame_url: [u8],
+) -> u32 {
+  return safari_core.rule.ACTION_IGNORE
+}
+
+@export("safari_verify_rules")
+pub fn safari_verify_rules(input: [u8], mut out: [u8]) -> i32 {
+  return 0
+}
+
+@export("safari_last_error")
+pub fn safari_last_error(mut out: [u8]) -> u32 {
+  return 0
+}
+
+@export("safari_version")
+pub fn safari_version() -> u32 {
+  return 0x000100
+}

@@ -1,0 +1,16 @@
+namespace tests.compiler_spec
+
+test "compile_result_defaults" {
+  let r = safari_core.rule.CompileResult {
+    code: 0,
+    rule_count: 0,
+    dropped_count: 0,
+    reserved: 0,
+  }
+  assert r.code == 0
+}
+
+test "lower_method_produces_one_entry" {
+  let m = safari_core.compiler.lower_method("GET")
+  assert m.len() == 1
+}

@@ -1,0 +1,41 @@
+namespace safari_core.matcher
+
+pub fn match_request(
+  rules: [safari_core.rule.Rule],
+  url: str,
+  resource_type: u32,
+  frame_url: str,
+  method: str,
+) -> safari_core.rule.Decision {
+  let i: u32 = 0
+  for r in rules {
+    if matches(r, url, resource_type, frame_url, method) {
+      return safari_core.rule.Decision {
+        action: r.action.kind,
+        rule_id: i,
+        resource_mask: r.trigger.resource_types,
+        reserved: 0,
+      }
+    }
+    i += 1
+  }
+  return safari_core.rule.Decision {
+    action: safari_core.rule.ACTION_IGNORE,
+    rule_id: 0,
+    resource_mask: 0,
+    reserved: 0,
+  }
+}
+
+fn matches(
+  r: safari_core.rule.Rule,
+  url: str,
+  rt: u32,
+  frame: str,
+  method: str,
+) -> bool {
+  if (r.trigger.resource_types & rt) == 0 {
+    return false
+  }
+  return true
+}

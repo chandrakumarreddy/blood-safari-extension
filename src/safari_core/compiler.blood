@@ -1,0 +1,22 @@
+namespace safari_core.compiler
+
+pub fn compile_rules(input: [u8], mut out: [u8]) -> safari_core.rule.CompileResult {
+  return safari_core.rule.CompileResult {
+    code: 3,
+    rule_count: 0,
+    dropped_count: 0,
+    reserved: 0,
+  }
+}
+
+pub fn lower_domain_positive(move domains: Vec<str>, safari26: bool) -> Vec<str> {
+  return domains
+}
+
+pub fn lower_domain_negative(move domains: Vec<str>, safari26: bool) -> Vec<str> {
+  return domains
+}
+
+pub fn lower_method(move method: str) -> Vec<str> {
+  return [method]
+}

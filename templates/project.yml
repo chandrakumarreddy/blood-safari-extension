@@ -1,0 +1,41 @@
+name: BloodSafari
+options:
+  bundleIdPrefix: com.example.bloodsafari
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "15.0"
+    visionOS: "1.0"
+packages:
+  SafariCore:
+    path: ../swift/SafariCore
+targets:
+  HostApp:
+    type: application
+    platform: [iOS, macOS]
+    sources: [HostApp]
+    dependencies:
+      - target: ContentBlockerExtension
+      - target: WebExtension
+  ContentBlockerExtension:
+    type: app-extension
+    platform: [iOS, macOS]
+    sources: [ContentBlockerExtension]
+    entitlements:
+      path: ContentBlockerExtension/entitlements.plist
+    info:
+      path: ContentBlockerExtension/Info.plist
+    dependencies:
+      - package: SafariCore
+        product: SafariCore
+  WebExtension:
+    type: app-extension
+    platform: [iOS, macOS]
+    sources: [WebExtension]
+    resources: [WebExtension/Resources]
+    entitlements:
+      path: WebExtension/entitlements.plist
+    info:
+      path: WebExtension/Info.plist
+    dependencies:
+      - package: SafariCore
+        product: SafariCore

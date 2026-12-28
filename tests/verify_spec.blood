@@ -1,0 +1,14 @@
+namespace tests.verify_spec
+
+test "model proves no contradictory actions" {
+  let model = safari_core.verify_model.Model {
+    rule_count: 2,
+    url_count: 2,
+  }
+  let report = verify.spec<
+    safari_core.verify_model.Model,
+    safari_core.verify_model.State,
+    safari_core.verify_model.Action,
+  >(model).try_explore(.{ name: "safari_rules" })
+  assert report.verdict is verify.Proof.Proved { .. }
+}

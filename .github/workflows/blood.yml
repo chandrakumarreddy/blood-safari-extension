@@ -1,0 +1,35 @@
+name: blood
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  check-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blood toolchain
+        run: curl -fsSL https://blood-lang.org/install.sh | sh
+      - name: blood check
+        run: blood check
+      - name: blood test
+        run: blood test
+
+  build-static-libs:
+    runs-on: macos-15
+    needs: check-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blood toolchain
+        run: curl -fsSL https://blood-lang.org/install.sh | sh
+      - name: Build Apple slices
+        run: |
+          blood build --target macos-arm64   --emit staticlib
+          blood build --target ios-arm64     --emit staticlib
+          blood build --target ios-sim-arm64 --emit staticlib
+          blood build --target visionos-arm64 --emit staticlib
+      - name: Build Wasm
+        run: blood build --target wasm32-unknown-unknown --emit cdylib

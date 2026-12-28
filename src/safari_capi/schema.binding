@@ -1,0 +1,7 @@
+module SafariCore
+
+fn safari_compile_rules(input: bytes, out: mut bytes) -> i32
+fn safari_match_request(url: bytes, resource_type: u32, frame_url: bytes) -> u32
+fn safari_verify_rules(input: bytes, out: mut bytes) -> i32
+fn safari_last_error(out: mut bytes) -> u32
+fn safari_version() -> u32

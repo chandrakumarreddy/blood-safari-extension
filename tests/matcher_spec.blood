@@ -1,0 +1,14 @@
+namespace tests.matcher_spec
+
+test "empty_ruleset_returns_ignore" {
+  let rules: Vec<safari_core.rule.Rule> = []
+  let d = safari_core.matcher.match_request(
+    rules,
+    "https://example.com",
+    1,
+    "",
+    "GET",
+  )
+  assert d.action == safari_core.rule.ACTION_IGNORE
+  assert d.rule_id == 0
+}

@@ -1,0 +1,18 @@
+Package {
+  name: "blood-safari-extension"
+  version: "0.1.0"
+  entry: "safari_capi.c_api"
+  deps: [
+    Dep { name: "verify", source: .Blood },
+  ]
+  caps: []
+  ffi: Ffi {
+    symbols: [
+      "safari_compile_rules",
+      "safari_match_request",
+      "safari_verify_rules",
+      "safari_last_error",
+      "safari_version",
+    ],
+  }
+}
