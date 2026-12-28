@@ -8,7 +8,7 @@ on:
 
 jobs:
   check-and-test:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install Blood toolchain
@@ -23,7 +23,7 @@ jobs:
         run: blood test
 
   build-static-libs:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     needs: check-and-test
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +40,6 @@ jobs:
           blood build --target ios-sim-arm64 --emit staticlib
           blood build --target visionos-arm64 --emit staticlib
       - name: Install wasm-ld
-        run: brew install --quiet lld
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lld
       - name: Build Wasm
         run: blood build --target wasm32-unknown-unknown --emit cdylib
