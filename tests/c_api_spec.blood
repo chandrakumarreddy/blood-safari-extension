@@ -1,0 +1,19 @@
+namespace blood_safari_extension.tests.c_api_spec
+
+test "unimplemented compile reports a terminated, truncated error" {
+  let input: Vec<u8> = [120]
+  let out: Vec<u8> = [0, 0]
+  let err: Vec<u8> = [9, 9, 9, 9, 9]
+  let written: u64 = 7
+  let code = blood_safari_extension.safari_capi.c_api.safari_compile_rules(
+    input,
+    mut out,
+    mut written,
+    mut err,
+  )
+  assert code == 3
+  assert written == 0
+  assert err[0] == 114
+  assert err[3] == 101
+  assert err[4] == 0
+}

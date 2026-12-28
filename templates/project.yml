@@ -2,9 +2,9 @@ name: BloodSafari
 options:
   bundleIdPrefix: com.example.bloodsafari
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "17.4"
     macOS: "15.0"
-    visionOS: "1.0"
+    visionOS: "1.1"
 packages:
   SafariCore:
     path: ../swift/SafariCore

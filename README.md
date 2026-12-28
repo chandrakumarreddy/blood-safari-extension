@@ -6,7 +6,12 @@ verification model, and XcodeGen/Info.plist templates.
 
 ## Install
 
-    blood pkg add github:chandrakumarreddy/blood-safari-extension@v0.1.1 --name blood_safari_extension
+    blood pkg add github:chandrakumarreddy/blood-safari-extension@v0.1.1 \
+      --name blood_safari_extension --allow-ffi \
+      --allow-callback safari_compile_rules \
+      --allow-callback safari_match_request \
+      --allow-callback safari_verify_rules \
+      --allow-callback safari_version
     blood pkg lock
 
 ## Layout
@@ -20,7 +25,8 @@ verification model, and XcodeGen/Info.plist templates.
 
 - Provides the rule model, compiler entry point, and reference matcher as
   Blood v0.0.25 modules with `caps: []` (no host access).
-- Exports a stable C ABI for `blood-swift` to generate Swift 6 bindings.
+- Exports a C ABI in the `blood-swift` wire convention, with a matching
+  `schema.binding`, to generate Swift 6 bindings.
 - Ships a `verify.Model` implementation for rule-scoping invariants.
 - Ships Safari lifecycle templates for the consuming Xcode project.
 
@@ -37,10 +43,17 @@ verification model, and XcodeGen/Info.plist templates.
     blood build --target visionos-arm64 --emit staticlib
     blood build --target wasm32-unknown-unknown --emit cdylib
 
+The wasm target needs `wasm-ld` (`brew install lld`).
+
 ## Status
 
-v0.1.1 is a scaffold: ABI, types, and templates are stable; compiler and
-matcher bodies are placeholders for the next version.
+v0.1.1 is a scaffold. `safari_compile_rules` and `safari_verify_rules` return
+error 3 (`not_implemented`), and `safari_match_request` always returns
+`ACTION_IGNORE`.
+
+v0.1.0 cannot be installed as a dependency. v0.1.1 renames the package and its
+namespaces to `blood_safari_extension`, adds the `written` and `err` parameters
+to the fallible C functions, and removes `safari_last_error`.
 
 ## License
 

@@ -1,7 +1,7 @@
-namespace tests.compiler_spec
+namespace blood_safari_extension.tests.compiler_spec
 
 test "compile_result_defaults" {
-  let r = safari_core.rule.CompileResult {
+  let r = blood_safari_extension.safari_core.rule.CompileResult {
     code: 0,
     rule_count: 0,
     dropped_count: 0,
@@ -11,6 +11,6 @@ test "compile_result_defaults" {
 }
 
 test "lower_method_produces_one_entry" {
-  let m = safari_core.compiler.lower_method("GET")
+  let m = blood_safari_extension.safari_core.compiler.lower_method("GET")
   assert m.len() == 1
 }

@@ -1,7 +1,12 @@
 module SafariCore
-
-fn safari_compile_rules(input: bytes, out: mut bytes) -> i32
-fn safari_match_request(url: bytes, resource_type: u32, frame_url: bytes) -> u32
-fn safari_verify_rules(input: bytes, out: mut bytes) -> i32
-fn safari_last_error(out: mut bytes) -> u32
-fn safari_version() -> u32
+header safari_core.h
+symbols safari_
+types safari_
+error SafariCoreError
+  1 invalid_input
+  2 output_too_large
+  3 not_implemented
+fn compile_rules(input bytes) -> bytes throws SafariCoreError as safari_compile_rules
+fn match_request(url bytes, resource_type u32, frame_url bytes) -> u32 as safari_match_request
+fn verify_rules(input bytes) -> bytes throws SafariCoreError as safari_verify_rules
+fn version() -> u32 as safari_version

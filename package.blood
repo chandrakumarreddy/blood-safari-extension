@@ -1,7 +1,7 @@
 Package {
   name: "blood_safari_extension"
   version: "0.1.1"
-  entry: "safari_capi.c_api"
+  entry: "blood_safari_extension.safari_capi.c_api"
   deps: [
     Dep { name: "verify", source: .Blood },
   ]
@@ -11,7 +11,6 @@ Package {
       "safari_compile_rules",
       "safari_match_request",
       "safari_verify_rules",
-      "safari_last_error",
       "safari_version",
     ],
   }

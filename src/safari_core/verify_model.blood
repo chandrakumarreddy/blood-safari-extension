@@ -1,4 +1,4 @@
-namespace safari_core.verify_model
+namespace blood_safari_extension.safari_core.verify_model
 
 @derive(Copy, Eq, Ord, Hash)
 pub struct State {

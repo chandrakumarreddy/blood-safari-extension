@@ -1,16 +1,16 @@
-namespace safari_core.matcher
+namespace blood_safari_extension.safari_core.matcher
 
 pub fn match_request(
-  rules: [safari_core.rule.Rule],
+  rules: [blood_safari_extension.safari_core.rule.Rule],
   url: str,
   resource_type: u32,
   frame_url: str,
   method: str,
-) -> safari_core.rule.Decision {
+) -> blood_safari_extension.safari_core.rule.Decision {
   let i: u32 = 0
   for r in rules {
     if matches(r, url, resource_type, frame_url, method) {
-      return safari_core.rule.Decision {
+      return blood_safari_extension.safari_core.rule.Decision {
         action: r.action.kind,
         rule_id: i,
         resource_mask: r.trigger.resource_types,
@@ -19,8 +19,8 @@ pub fn match_request(
     }
     i += 1
   }
-  return safari_core.rule.Decision {
-    action: safari_core.rule.ACTION_IGNORE,
+  return blood_safari_extension.safari_core.rule.Decision {
+    action: blood_safari_extension.safari_core.rule.ACTION_IGNORE,
     rule_id: 0,
     resource_mask: 0,
     reserved: 0,
@@ -28,7 +28,7 @@ pub fn match_request(
 }
 
 fn matches(
-  r: safari_core.rule.Rule,
+  r: blood_safari_extension.safari_core.rule.Rule,
   url: str,
   rt: u32,
   frame: str,

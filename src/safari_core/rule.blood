@@ -1,4 +1,4 @@
-namespace safari_core.rule
+namespace blood_safari_extension.safari_core.rule
 
 pub const RESOURCE_DOCUMENT: u32 = 1
 pub const RESOURCE_IMAGE: u32 = 2
