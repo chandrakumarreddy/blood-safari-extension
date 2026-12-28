@@ -12,7 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blood toolchain
-        run: curl -fsSL https://blood-lang.org/install.sh | sh
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
       - name: blood check
         run: blood check
       - name: blood test
@@ -24,12 +26,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blood toolchain
-        run: curl -fsSL https://blood-lang.org/install.sh | sh
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
       - name: Build Apple slices
         run: |
           blood build --target macos-arm64   --emit staticlib
           blood build --target ios-arm64     --emit staticlib
           blood build --target ios-sim-arm64 --emit staticlib
           blood build --target visionos-arm64 --emit staticlib
+      - name: Install wasm-ld
+        run: brew install --quiet lld
       - name: Build Wasm
         run: blood build --target wasm32-unknown-unknown --emit cdylib
